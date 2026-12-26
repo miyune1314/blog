@@ -7,7 +7,7 @@ author: Miyune
 language: zh-CN
 timezone: 'Asia/Shanghai'
 
-url: https://miyune-blog.zakonet.workers.dev
+url: https://miyune.zako.net.cn
 permalink: posts/:title/
 permalink_defaults:
 pretty_urls:
