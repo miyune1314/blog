@@ -3,8 +3,8 @@ title: 给博客加全站 PJAX，卡在 Cloudflare 注入的脚本上
 date: 2026-12-26 12:40:00
 categories: 技术
 tags: [Hexo, Stellar, PJAX, Cloudflare]
-index_img: /img/banner.jpg
-banner_img: /img/banner.jpg
+index_img: /img/banner.webp
+banner_img: /img/banner.webp
 ---
 
 静态博客点个链接就整页刷新，侧栏和搜索框每次重建，页面闪一下。Stellar 2.0 自带 partial navigation，但默认只覆盖一部分页面。我把主题源码 vendor 进仓库（MIT，LICENSE 保留），在它的 runtime 扩展上改成全站：外壳常驻，只换 main 和右栏，区域组件通过 runtime 重新挂载。

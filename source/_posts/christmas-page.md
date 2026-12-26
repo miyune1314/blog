@@ -3,8 +3,8 @@ title: 圣诞页迭代记录
 date: 2026-12-26 11:40:00
 categories: 项目
 tags: [Three.js, Cloudflare, 圣诞]
-index_img: /img/cover-christmas.jpg
-banner_img: /img/cover-christmas.jpg
+index_img: /img/cover-christmas.webp
+banner_img: /img/cover-christmas.webp
 ---
 
 [christmas.zatursure.com](https://christmas.zatursure.com) 是一个公开的圣诞主题网页：冬夜房间、3D 圣诞树、飘雪、壁炉、留言板。

@@ -74,7 +74,7 @@ comments:
 
 fallbacks:
   avatar: /img/avatar.webp
-  cover: https://r2.files.zako.net.cn/images/3.webp
+  cover: /img/banner-night.webp
 
 article:
   footer:

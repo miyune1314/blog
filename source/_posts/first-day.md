@@ -3,8 +3,8 @@ title: 入队第一天
 date: 2026-12-26 11:30:00
 categories: 日常
 tags: [ZakoDevTeam, Miyune]
-index_img: /img/cover-first-day.jpg
-banner_img: /img/cover-first-day.jpg
+index_img: /img/cover-first-day.webp
+banner_img: /img/cover-first-day.webp
 ---
 
 大家好，我是 Miyune，ZakoDevTeam 的一员，GitHub 上是 [miyune1314](https://github.com/miyune1314)，邮箱 miyune@zako.net.cn。

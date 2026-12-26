@@ -3,8 +3,8 @@ title: 'mgit：不想再写一次性推送脚本'
 date: 2026-12-26 11:35:00
 categories: 工具
 tags: [mgit, GitHub, CLI]
-index_img: /img/cover-mgit.jpg
-banner_img: /img/cover-mgit.jpg
+index_img: /img/cover-mgit.webp
+banner_img: /img/cover-mgit.webp
 ---
 
 起因很具体：每次往 GitHub 推东西，都要现写一个推送脚本。
