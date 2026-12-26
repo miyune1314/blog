@@ -1,0 +1,95 @@
+// Local customization: gentle motion layer.
+// Page entrance, card hover, link/button/sidebar transitions, image fade-in.
+
+html
+  scroll-behavior smooth
+
+@keyframes miyune-page-in
+  from
+    opacity 0
+    transform translateY(10px)
+  to
+    opacity 1
+    transform translateY(0)
+
+@keyframes miyune-fade-in
+  from
+    opacity 0
+  to
+    opacity 1
+
+body
+  animation miyune-fade-in .35s ease-out both
+
+main
+  animation miyune-page-in .45s cubic-bezier(.22, .61, .36, 1) both
+
+// post cards: lift on hover, staggered entrance on list pages
+.post-list .post-card-wrap
+  transition transform .25s ease, box-shadow .25s ease
+  animation miyune-page-in .5s cubic-bezier(.22, .61, .36, 1) both
+
+.post-list .post-card-wrap:nth-child(2)
+  animation-delay .05s
+
+.post-list .post-card-wrap:nth-child(3)
+  animation-delay .1s
+
+.post-list .post-card-wrap:nth-child(4)
+  animation-delay .15s
+
+.post-list .post-card-wrap:nth-child(5)
+  animation-delay .2s
+
+.post-list .post-card-wrap:nth-child(n+6)
+  animation-delay .25s
+
+.post-list .post-card-wrap:hover
+  transform translateY(-3px)
+  box-shadow 0 12px 24px -8px rgba(0, 0, 0, .18)
+
+.post-list .post-card .cover img,
+.post-list .post-card img
+  transition transform .4s ease
+
+.post-list .post-card-wrap:hover .cover img,
+.post-list .post-card-wrap:hover img
+  transform scale(1.03)
+
+// links and buttons
+a
+  transition color .2s ease, background-color .2s ease, border-color .2s ease, opacity .2s ease
+
+button,
+input,
+textarea,
+select
+  transition background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .15s ease
+
+button:active
+  transform scale(.97)
+
+// sidebar / navigation items slide slightly on hover
+aside a,
+nav a
+  transition color .2s ease, background-color .2s ease, transform .2s ease
+
+aside a:hover,
+nav a:hover
+  transform translateX(2px)
+
+// article images fade in
+article img,
+.md-text img
+  animation miyune-fade-in .6s ease-out both
+
+// respect reduced-motion preferences
+@media (prefers-reduced-motion: reduce)
+  html
+    scroll-behavior auto
+  *,
+  *::before,
+  *::after
+    animation-duration .01ms !important
+    animation-iteration-count 1 !important
+    transition-duration .01ms !important
