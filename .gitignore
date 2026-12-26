@@ -1,0 +1,5 @@
+node_modules/
+public/
+.mgit.json
+db.json
+.deploy*/
