@@ -1,24 +1,77 @@
 .md-text.error-page
   text-align: center
-  margin-top: 2rem
-  img#error
-    width: 30vw
-    max-height: 150px
-    margin-bottom: 2rem
-  h1
-    font-size: 4rem
-    margin-bottom: 0
-  p.what,p.why
-    margin: 0.5em
+  margin-top: 3rem
+  .error-code
+    font-size: 6rem
+    font-weight: 800
+    line-height: 1
+    letter-spacing: .04em
+    color: var(--theme)
+  p.what
+    margin: 1rem 0 .25rem
+    font-size: 1.25rem
+    color: var(--text-p1)
   p.why
-    font-size: $fs-13
-  a#back
-    margin: 2rem 0
+    margin: 0 auto
+    max-width: 26rem
+    font-size: $fs-14
+    color: var(--text-p3)
+  .error-actions
+    margin: 2rem 0 0
+    display: flex
+    flex-wrap: wrap
+    gap: .75rem
+    justify-content: center
+  a.error-btn
     display: inline-block
-    background: #FDB62F
-    color: black
-    border: 2px solid black
+    padding: .55rem 1.4rem
+    border-radius: 999px
+    border: 1px solid var(--block-border)
+    color: var(--text-p1)
+    font-size: $fs-14
+    text-decoration: none
+    transition: border-color .2s, color .2s, background .2s
+    &:hover
+      border-color: var(--theme)
+      color: var(--theme)
+    &.primary
+      background: var(--theme)
+      border-color: var(--theme)
+      color: #fff
+      &:hover
+        color: #fff
+        opacity: .88
+  .error-recent
+    margin: 3rem auto 0
+    max-width: 26rem
+    text-align: left
+  .error-recent-title
+    margin: 0 0 .5rem
+    font-size: $fs-13
+    color: var(--text-p4)
+  .error-recent ul
+    margin: 0
+    padding: 0
+    list-style: none
+  .error-recent li
+    display: flex
+    justify-content: space-between
+    align-items: baseline
+    gap: 1rem
+    padding: .45rem 0
+    border-bottom: 1px dashed var(--block-border)
+    a
+      color: var(--text-p1)
+      text-decoration: none
+      &:hover
+        color: var(--theme)
+  .error-recent-date
+    flex-shrink: 0
+    font-size: $fs-12
+    color: var(--text-p4)
 
 @media screen and (max-width: $device-tablet)
   .md-text.error-page
-    margin-top: 4rem
+    margin-top: 2rem
+    .error-code
+      font-size: 4.5rem
