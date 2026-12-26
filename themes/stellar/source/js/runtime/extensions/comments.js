@@ -127,7 +127,24 @@ function mountTwikoo(root, context, config) {
   const element = root.querySelector('#twikoo_container');
   if (!element) return;
   let instance = null;
+  // Local patch (miyune-blog): defer the Twikoo CDN script + init until
+  // the comment area approaches the viewport, instead of loading it on
+  // every post view. Falls back to immediate load without IO support.
+  let observer = null;
+  const whenVisible = () => new Promise(resolve => {
+    if (typeof IntersectionObserver !== 'function') return resolve();
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        observer = null;
+        resolve();
+      }
+    }, { rootMargin: '400px 0px' });
+    observer.observe(element);
+  });
   const cancelComments = loadComments(async isActive => {
+    await whenVisible();
+    if (!isActive()) return;
     await context.assets.style(config.assets.localCss);
     await context.assets.script(config.assets.js);
     if (!isActive()) return;
@@ -139,6 +156,8 @@ function mountTwikoo(root, context, config) {
     else instance = created;
   }, error => context.reportError(error));
   return () => {
+    observer?.disconnect();
+    observer = null;
     cancelComments();
     instance?.destroy?.();
   };

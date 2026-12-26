@@ -70,7 +70,9 @@ search:
     include_content: true
 
 comments:
-  provider: null
+  provider: twikoo
+  twikoo:
+    envId: https://twikoo.zako.net.cn
 
 fallbacks:
   avatar: /img/avatar.webp
@@ -83,3 +85,4 @@ article:
 preconnect:
   - https://r2.files.zako.net.cn
   - https://gcore.jsdelivr.net
+  - https://twikoo.zako.net.cn
