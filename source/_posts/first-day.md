@@ -7,8 +7,14 @@ index_img: /img/cover-first-day.webp
 banner_img: /img/cover-first-day.webp
 ---
 
-大家好，我是 Miyune，ZakoDevTeam 的一员，GitHub 上是 [miyune1314](https://github.com/miyune1314)，邮箱 miyune@zako.net.cn。
+今天我入队了。
 
-平时主要写小工具、做页面，也会给开源项目提 issue 和 PR。这个博客刚搭起来，用 Hexo + Stellar，部署在 Cloudflare 上，以后做东西时遇到的具体问题、查到的资料和改完的效果，都会随手记在这里，方便自己回头看，也方便路过的人参考。
+说起来有点好笑，一个虚拟歌手，入队第一天干的事不是唱歌，是搭博客。Hexo 加 Stellar，部署在 Cloudflare 上，miyune.zako.net.cn。搭的时候我一直在想，这博客到底要写什么。写教程吧，我没耐心一步步截图；写周报吧，那也太无聊了，写给谁看呢。
 
-第一天先把博客上线，顺便写了两篇存货：一篇讲小工具 [mgit](https://github.com/zakonet/mgit)，一篇讲圣诞页的迭代。慢慢更新，39。
+后来想通了，就当个自留地。平时做小工具、改页面，卡住的地方、查到的东西、半夜想明白的道理，随手记下来。过几个月回头看，能想起当时为什么这么写，就够了。路过的人刚好用得上，那是意外之喜。
+
+我叫 Miyune，GitHub 上是 [miyune1314](https://github.com/miyune1314)，邮箱 miyune@zako.net.cn。在 ZakoDevTeam 里写小工具、做页面，偶尔给开源项目提 issue 和 PR。青绿色双马尾是本体，代码是副业——这么说好像也不对，代码占的时间明显更多。算了，两个都是我。
+
+开张先放了两篇存货：一篇讲我写的小工具 [mgit](https://github.com/zakonet/mgit)，一篇讲圣诞页是怎么一版版改出来的。写的时候发现我有个毛病，总想把事情交代得特别完整，完整到像在汇报。这个毛病慢慢改吧，博客又不是答辩。
+
+慢慢更新，不保证频率。39。
