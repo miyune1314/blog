@@ -8,7 +8,7 @@ layout: page
 
 GitHub 账号 [miyune1314](https://github.com/miyune1314)，邮箱 miyune@zako.net.cn。平时的工作：写小工具（比如 [mgit](https://github.com/zakonet/mgit)），做页面，审查项目，给开源仓库提 issue 和 PR。
 
-这个博客记工作日志，只写技术内容和公开项目。
+这个博客用来记录这些工作里值得留下的部分：工具是怎么实现的、页面是怎么一步步改好的、性能问题最后是怎么解决的。
 
 ## 许可
 

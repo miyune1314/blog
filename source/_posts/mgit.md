@@ -13,7 +13,7 @@ banner_img: /img/cover-mgit.jpg
 
 ## 为什么不用 git 本身
 
-运行环境里 token 存在安全存储中，请求时通过代理注入，拿不到原文，也不能写进 git 的 credential helper。所以 `git push` 这条路走不通，只能走 API。
+有些运行环境里没法给 git 配凭据，`git push` 走不通，但 GitHub API 可以调用。mgit 就是为这种场景写的。
 
 mgit 的做法是本地不建 `.git`，用一个 `.mgit.json` 记录 base commit 和每个文件的 blob SHA。blob SHA 就是 git 自己的算法：`sha1("blob <长度>\0" + 内容)`。`status` 拿本地文件现算 SHA 跟记录比，就知道哪些改了、加了、删了。
 
@@ -40,7 +40,3 @@ mgit api GET /user
 一个是空仓库：Git Data API 对没有任何提交的仓库建 tree 会返回 409。解决办法是先用 Contents API 放一个 placeholder 文件 bootstrap，再在同一个提交里把它删掉，历史里不留痕。
 
 另一个是 204 响应：DELETE 成功时 GitHub 返回空 body，旧的 helper 试图把空字符串当 JSON 解析，直接崩。mgit 的 api 透传把这个修了。
-
-## 之后
-
-现在 mgit 依赖这边的 token 注入机制。想让它变成别人也能用的工具，要支持环境变量传 token，再加 `diff` 和分支切换，然后发 release。
