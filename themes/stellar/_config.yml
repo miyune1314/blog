@@ -734,7 +734,7 @@ comments:
   # 配置 Twikoo 参数，字段会传递给 Twikoo 客户端。
   twikoo:
     # 自定义资源地址；null 使用主题默认资源。
-    js: https://gcore.jsdelivr.net/npm/twikoo@1.6/dist/twikoo.all.min.js
+    js: https://gcore.jsdelivr.net/npm/twikoo@2.0.22/dist/twikoo.all.min.js
     # 设置 Twikoo 环境 ID 或服务地址。
     envId: https://xxx
   # 配置 Waline 参数，字段会传递给 Waline 客户端。
