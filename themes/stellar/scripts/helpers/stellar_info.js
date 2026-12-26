@@ -11,6 +11,8 @@ hexo.extend.helper.register("stellar_info", function(args) {
     return metadata.name;
   } else if (args === "version") {
     return metadata.version;
+  } else if (args === "asset_version") {
+    return metadata.assetVersion || metadata.version;
   } else if (args === "homepage") {
     return metadata.homepage;
   } else if (args === "issues") {

@@ -5,11 +5,16 @@ export function readNavigation(documentRef) {
   try {
     if (documentRef.querySelectorAll(`#${META_ID}`).length !== 1) return null;
     if ([...documentRef.querySelectorAll('script:not([data-stellar-script])')].some(script => {
-      // Cloudflare injects its own inline script (__CF$cv$params / cdn-cgi)
-      // into every HTML response; it is not page code and must not disable
-      // partial navigation (this was silently killing PJAX in production).
+      // Cloudflare injects its own scripts into HTML responses: the bot
+      // check (__CF$cv$params / cdn-cgi) and, intermittently, the Web
+      // Analytics beacon (static.cloudflareinsights.com, type=module).
+      // They are not page code and must not disable partial navigation —
+      // the beacon variant was making fetched pages "incompatible", so
+      // every tab click fell back to a full-page navigation in Safari.
       const src = script.getAttribute('src') || '';
-      if (src.includes('/cdn-cgi/') || (script.textContent || '').includes('__CF$cv$params')) return false;
+      if (src.includes('/cdn-cgi/') || src.includes('cloudflareinsights.com')
+        || script.hasAttribute('data-cf-beacon')
+        || (script.textContent || '').includes('__CF$cv$params')) return false;
       const type = (script.getAttribute('type') || '').trim().toLowerCase();
       return !type || ['module', 'importmap', 'speculationrules'].includes(type) || /^(?:text|application)\/(?:java|ecma)script$/.test(type);
     })) return null;

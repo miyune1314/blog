@@ -272,8 +272,8 @@ function generate_canonical() {
     <% }) %>
   <% } %>
 
-  <link rel="preload" href="<%- url_for(`${stellar_info('main_css')}?v=${stellar_info('version')}`) %>" as="style">
-  <link rel="stylesheet" href="<%- url_for(`${stellar_info('main_css')}?v=${stellar_info('version')}`) %>">
+  <link rel="preload" href="<%- url_for(`${stellar_info('main_css')}?v=${stellar_info('asset_version')}`) %>" as="style">
+  <link rel="stylesheet" href="<%- url_for(`${stellar_info('main_css')}?v=${stellar_info('asset_version')}`) %>">
   <style>:root{--text-loading:<%- cssString(__('message.loading')) %>;--text-loading-error:<%- cssString(__('message.loading_failed')) %>}</style>
 
 
