@@ -15,7 +15,11 @@ export function readNavigation(documentRef) {
 }
 
 export function navigationMatches(current, next) {
-  return !!current && !!next && current.collection === next.collection && current.signature === next.signature;
+  // Local customization: partial navigation covers the whole site, so any
+  // page carrying a valid navigation config is an acceptable target. The
+  // shell (leftbar/search/scripts) is persistent; main + rightbar swap and
+  // region extensions remount through the runtime.
+  return !!current && !!next;
 }
 
 export function createNavigationQueue() {
@@ -36,11 +40,104 @@ function sameDocument(a, b) {
   return a.origin === b.origin && a.pathname === b.pathname && a.search === b.search;
 }
 
+const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+// --- Top progress bar (NProgress-style, local customization) ---
+const progress = (() => {
+  let bar = null;
+  let value = 0;
+  let timer = null;
+  let hideTimer = null;
+  function ensure() {
+    if (!bar || !bar.isConnected) {
+      bar = document.createElement('div');
+      bar.id = 'miyune-progress';
+      bar.setAttribute('role', 'progressbar');
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.append(bar);
+    }
+    return bar;
+  }
+  function render() {
+    ensure().style.transform = `scaleX(${value})`;
+  }
+  return {
+    start() {
+      clearTimeout(hideTimer);
+      const el = ensure();
+      el.classList.add('is-active');
+      value = Math.max(value, 0.08);
+      render();
+      clearInterval(timer);
+      timer = setInterval(() => {
+        value += (0.92 - value) * 0.14;
+        render();
+      }, 180);
+    },
+    done() {
+      clearInterval(timer);
+      if (!bar) return;
+      value = 1;
+      render();
+      hideTimer = setTimeout(() => {
+        bar.classList.remove('is-active');
+        value = 0;
+        render();
+      }, 280);
+    }
+  };
+})();
+
+// --- Sliding indicator for the listing-nav tabs (local customization) ---
+function listingTabs(documentRef) {
+  const nav = documentRef.querySelector('.listing-nav nav');
+  if (!nav) return null;
+  const tabs = [...nav.querySelectorAll(':scope > a')];
+  const active = tabs.findIndex(tab => tab.classList.contains('active'));
+  return { nav, tabs, active };
+}
+
+function placeTabIndicator(from) {
+  const found = listingTabs(document);
+  if (!found || found.active < 0) return;
+  const { nav, tabs, active } = found;
+  const tab = tabs[active];
+  let indicator = nav.querySelector(':scope > .listing-nav__indicator');
+  if (!indicator) {
+    indicator = document.createElement('span');
+    indicator.className = 'listing-nav__indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    nav.prepend(indicator);
+  }
+  nav.classList.add('has-indicator');
+  const place = (left, width) => {
+    indicator.style.width = `${width}px`;
+    indicator.style.height = `${tab.offsetHeight}px`;
+    indicator.style.transform = `translate(${left}px, ${tab.offsetTop}px)`;
+  };
+  if (from && !reducedMotion() && (from.left !== tab.offsetLeft || from.width !== tab.offsetWidth)) {
+    indicator.classList.add('no-transition');
+    place(from.left, from.width);
+    // Force reflow so the transition to the target position animates.
+    void indicator.offsetWidth;
+    indicator.classList.remove('no-transition');
+  }
+  place(tab.offsetLeft, tab.offsetWidth);
+}
+
+function captureTabPosition() {
+  const found = listingTabs(document);
+  if (!found || found.active < 0) return null;
+  const tab = found.tabs[found.active];
+  return { index: found.active, left: tab.offsetLeft, width: tab.offsetWidth };
+}
+
 function syncSelectedLinks(next) {
   for (const id of ['topbar-region', 'leftbar-region']) {
     const current = document.getElementById(id);
     const target = next.getElementById(id);
     if (!current || !target) continue;
+    const oldDot = current.querySelector('.ui-collection__indicator')?.getBoundingClientRect();
     const links = [...target.querySelectorAll('a[href]')];
     current.querySelectorAll('a[href]').forEach((link, index) => {
       const source = links[index];
@@ -53,6 +150,19 @@ function syncSelectedLinks(next) {
       const indicator = source.querySelector('.ui-collection__indicator');
       if (indicator) link.append(indicator.cloneNode(true));
     });
+    // Slide the active dot from its previous position (local customization).
+    const dot = current.querySelector('.ui-collection__indicator');
+    if (dot && oldDot && !reducedMotion() && dot.animate) {
+      const rect = dot.getBoundingClientRect();
+      const dx = oldDot.left - rect.left;
+      const dy = oldDot.top - rect.top;
+      if (dx || dy) {
+        dot.animate(
+          [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }],
+          { duration: 320, easing: 'cubic-bezier(.22, .61, .36, 1)' }
+        );
+      }
+    }
   }
 }
 
@@ -66,6 +176,9 @@ export function mount(root, context) {
   history.scrollRestoration = 'manual';
   let scrollFrame = null;
 
+  placeTabIndicator();
+  window.addEventListener('resize', () => placeTabIndicator(), { passive: true, signal: lifetime.signal });
+
   function remember() {
     // During popstate the URL may already belong to the incoming document.
     if (!sameDocument(currentURL, new URL(location.href))) return;
@@ -74,11 +187,14 @@ export function mount(root, context) {
     } }, '', location.href);
   }
   function fallback(url, pop) {
+    progress.done();
     if (pop) location.replace(url.href);
     else location.assign(url.href);
   }
   async function navigate(url, { pop = false, position } = {}) {
     const request = queue.begin();
+    progress.start();
+    const tabFrom = captureTabPosition();
     const loading = document.createElement('div');
     loading.className = 'loading-wrap navigation-loading';
     loading.setAttribute('role', 'status');
@@ -114,6 +230,18 @@ export function mount(root, context) {
       await queue.commit(request.signal, async () => {
         if (!navigationMatches(current, data)) throw new Error('navigation collection changed');
         window.stellar?.cancelPagePosition?.();
+        // Direction-aware content transition between listing tabs.
+        const nextTabs = listingTabs(next);
+        let direction = '';
+        if (tabFrom && nextTabs && nextTabs.active >= 0 && nextTabs.active !== tabFrom.index) {
+          direction = nextTabs.active > tabFrom.index ? 'forward' : 'back';
+        }
+        const oldMain = document.getElementById('main');
+        if (!reducedMotion() && oldMain) {
+          oldMain.classList.add(direction ? `pjax-leave-${direction}` : 'pjax-leave');
+          await new Promise(resolve => setTimeout(resolve, 150));
+          if (request.signal.aborted) { oldMain.classList.remove('pjax-leave', 'pjax-leave-forward', 'pjax-leave-back'); return; }
+        }
         const previousManifest = context.runtime.readManifest(document);
         await context.runtime.unmountPage();
         if (request.signal.aborted) { await context.runtime.mountPage(previousManifest); return; }
@@ -124,6 +252,7 @@ export function mount(root, context) {
         const nextRightbar = next.getElementById('rightbar-region');
         // Inline scripts in inserted HTML stay inert; page enhancements belong to the runtime.
         main.replaceWith(nextMain);
+        if (direction && !reducedMotion()) nextMain.classList.add(`pjax-enter-${direction}`);
         if (rightbar) {
           if (nextRightbar) rightbar.replaceWith(nextRightbar);
           else rightbar.remove();
@@ -143,11 +272,14 @@ export function mount(root, context) {
         currentURL = new URL(url.href);
         window.stellar?.syncPageShell?.();
         await context.runtime.mountPage(manifest);
+        placeTabIndicator(tabFrom);
         if (!request.signal.aborted) window.stellar?.positionPage?.({ partial: true, position });
         document.dispatchEvent(new CustomEvent('stellar:navigation-complete', { detail: { url: url.href } }));
       });
+      progress.done();
     } catch (error) {
       if ((!request.signal.aborted || timedOut) && !lifetime.signal.aborted) fallback(url, pop);
+      else progress.done();
     } finally {
       clearTimeout(timeout);
       clearLoading();
@@ -171,8 +303,7 @@ export function mount(root, context) {
       return;
     }
     const state = event.state?.[STATE_KEY];
-    if (state?.collection !== current.collection) { queue.stop(); fallback(url, true); return; }
-    void navigate(url, { pop: true, position: state.position });
+    void navigate(url, { pop: true, position: state?.position });
   }, { signal: lifetime.signal });
   window.addEventListener('scroll', () => {
     if (scrollFrame !== null) return;

@@ -20,26 +20,35 @@ function processNavigation(html, locals) {
   if (typeof html !== "string" || !this.stellar?.config?.features?.partialNavigation?.enabled) return html;
   const registry = pageViewModelsFor(this);
   const model = registry.getPageViewModel(locals?.page);
-  if (!model) return html;
-  const collection = JSON.stringify([model.collection.profile, model.collection.id]);
+  // Local customization: every page participates in partial navigation, not
+  // only collection (post/wiki/topic/notebook) pages. Index pages get a
+  // generic collection; the client no longer requires collection equality.
+  const collection = model
+    ? JSON.stringify([model.collection.profile, model.collection.id])
+    : JSON.stringify(["site", "site"]);
   const $ = load(html);
   if ($("#main").length !== 1 || $("#stellar-runtime-config").length !== 1) return html;
   $("#stellar-navigation-config").remove();
   $("a[data-stellar-navigation]").removeAttr("data-stellar-navigation");
   // Unmanaged executable code cannot be safely replayed or disposed on a partial navigation.
   if ($("script").toArray().some(node => executable($(node)) && !$(node).is("[data-stellar-script]"))) return html;
-  const base = new URL(locals.page.permalink || model.item.route.permalink, this.config.url);
+  const pagePath = String(locals?.page?.path || "").replace(/index\.html$/, "");
+  const base = new URL(
+    locals?.page?.permalink || model?.item?.route?.permalink || pagePath || "/",
+    this.config.url
+  );
   const root = new URL(this.config.root || "/", base).pathname.replace(/\/?$/, "/");
   $("a[href]").each((_, node) => {
     const link = $(node);
+    if (link.is("[download]")) return;
+    const targetAttr = link.attr("target");
+    if (targetAttr && targetAttr !== "_self") return;
     let target;
     try { target = new URL(link.attr("href"), base); } catch { return; }
     if (target.origin !== base.origin || !target.pathname.startsWith(root)) return;
-    let path;
-    try { path = decodeURI(target.pathname.slice(root.length)); } catch { return; }
-    const member = registry.getNavigationCollection(path)
-      || (path.endsWith("/") || !path ? registry.getNavigationCollection(path + "index.html") : null);
-    if (member === collection) link.attr("data-stellar-navigation", "");
+    // Only HTML documents: skip feeds, JSON, images and other downloads.
+    if (!/(?:\/|\.html?)$/.test(target.pathname) && /\.[a-z0-9]+$/i.test(target.pathname)) return;
+    link.attr("data-stellar-navigation", "");
   });
   const manifest = JSON.parse($("#stellar-runtime-config").text());
   const shell = load($.html());
