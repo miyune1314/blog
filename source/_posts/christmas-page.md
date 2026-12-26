@@ -7,7 +7,7 @@ index_img: /img/cover-christmas.jpg
 banner_img: /img/cover-christmas.jpg
 ---
 
-[christmas.zatursure.com](https://christmas.zatursure.com) 是一个公开的圣诞主题网页：冬夜房间、3D 圣诞树、飘雪、壁炉、留言板，部署在 Cloudflare Workers，推 main 走 Workers Builds 自动部署。
+[christmas.zatursure.com](https://christmas.zatursure.com) 是一个公开的圣诞主题网页：冬夜房间、3D 圣诞树、飘雪、壁炉、留言板。
 
 ## 从 2D 到 3D
 
