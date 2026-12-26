@@ -26,7 +26,7 @@ main
 
 // post cards: lift on hover, staggered entrance on list pages
 .post-list .post-card-wrap
-  transition transform .25s ease, box-shadow .25s ease
+  transition transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease
   animation miyune-page-in .5s cubic-bezier(.22, .61, .36, 1) both
 
 .post-list .post-card-wrap:nth-child(2)
@@ -50,7 +50,7 @@ main
 
 .post-list .post-card .cover img,
 .post-list .post-card img
-  transition transform .4s ease
+  transition transform .5s cubic-bezier(.22, 1, .36, 1), opacity .4s ease
 
 .post-list .post-card-wrap:hover .cover img,
 .post-list .post-card-wrap:hover img
@@ -108,7 +108,8 @@ article img,
   transform-origin 0 50%
   transform scaleX(0)
   opacity 0
-  transition transform .22s ease, opacity .3s ease
+  transition transform .3s cubic-bezier(.16, 1, .3, 1), opacity .35s ease
+  will-change transform, opacity
 
 #miyune-progress.is-active
   opacity 1
@@ -121,17 +122,17 @@ article img,
 @keyframes miyune-pjax-leave-forward
   to
     opacity 0
-    transform translateX(-28px)
+    transform translateX(-20px)
 
 @keyframes miyune-pjax-leave-back
   to
     opacity 0
-    transform translateX(28px)
+    transform translateX(20px)
 
 @keyframes miyune-pjax-enter-forward
   from
     opacity 0
-    transform translateX(28px)
+    transform translateX(20px)
   to
     opacity 1
     transform translateX(0)
@@ -139,7 +140,7 @@ article img,
 @keyframes miyune-pjax-enter-back
   from
     opacity 0
-    transform translateX(-28px)
+    transform translateX(-20px)
   to
     opacity 1
     transform translateX(0)
@@ -154,10 +155,10 @@ main.pjax-leave-back
   animation miyune-pjax-leave-back .16s ease-in both
 
 main.pjax-enter-forward
-  animation miyune-pjax-enter-forward .34s cubic-bezier(.22, .61, .36, 1) both
+  animation miyune-pjax-enter-forward .38s cubic-bezier(.16, 1, .3, 1) both
 
 main.pjax-enter-back
-  animation miyune-pjax-enter-back .34s cubic-bezier(.22, .61, .36, 1) both
+  animation miyune-pjax-enter-back .38s cubic-bezier(.16, 1, .3, 1) both
 
 // listing-nav sliding indicator
 .listing-nav nav
@@ -171,7 +172,8 @@ main.pjax-enter-back
   border-radius $border-bar
   background var(--bg-a60)
   box-shadow inset 0 0 0 1px hsla(174, 70%, 45%, .35), 0 2px 8px rgba(0, 0, 0, .10)
-  transition transform .34s cubic-bezier(.22, .61, .36, 1), width .34s cubic-bezier(.22, .61, .36, 1)
+  transition transform .42s cubic-bezier(.34, 1.25, .64, 1), width .42s cubic-bezier(.34, 1.25, .64, 1)
+  will-change transform, width
   pointer-events none
 
 .listing-nav__indicator.no-transition
@@ -192,3 +194,22 @@ main.pjax-enter-back
     transition none
   .listing-nav__indicator
     transition none
+
+// cover image skeleton shimmer while loading (behind the img)
+@keyframes miyune-shimmer
+  from
+    background-position 200% 0
+  to
+    background-position -200% 0
+
+.post-list .post-card .cover
+  background linear-gradient(100deg, rgba(127, 127, 127, .08) 40%, rgba(127, 127, 127, .18) 50%, rgba(127, 127, 127, .08) 60%)
+  background-size 200% 100%
+  animation miyune-shimmer 1.4s linear infinite
+
+.post-list .post-card-wrap:hover
+  will-change transform
+
+@media (prefers-reduced-motion: reduce)
+  .post-list .post-card .cover
+    animation none

@@ -74,3 +74,7 @@ fallbacks:
 article:
   footer:
     license: 本文为 Miyune 原创，采用 [署名-非商业性使用-相同方式共享 4.0 国际（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 许可协议，转载请注明出处。
+
+preconnect:
+  - https://r2.files.zako.net.cn
+  - https://gcore.jsdelivr.net

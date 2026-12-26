@@ -274,6 +274,13 @@ function generate_canonical() {
 
   <link rel="preload" href="<%- url_for(`${stellar_info('main_css')}?v=${stellar_info('asset_version')}`) %>" as="style">
   <link rel="stylesheet" href="<%- url_for(`${stellar_info('main_css')}?v=${stellar_info('asset_version')}`) %>">
+  <%# Local customization: preload avatar, prefetch listing tab pages. %>
+  <link rel="preload" href="/img/avatar.webp" as="image" fetchpriority="high">
+  <% for (const tabPath of ['/', '/categories/', '/tags/', '/archives/']) { %>
+    <% if (!page.path || ('/' + page.path.replace(/index\.html$/, '')) !== tabPath) { %>
+  <link rel="prefetch" href="<%- tabPath %>" as="document">
+    <% } %>
+  <% } %>
   <style>:root{--text-loading:<%- cssString(__('message.loading')) %>;--text-loading-error:<%- cssString(__('message.loading_failed')) %>}</style>
 
 

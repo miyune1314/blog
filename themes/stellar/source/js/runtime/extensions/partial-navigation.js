@@ -80,14 +80,17 @@ const progress = (() => {
       startedAt = performance.now();
       value = Math.max(value, 0.15);
       render();
-      clearInterval(timer);
-      timer = setInterval(() => {
-        value += (0.92 - value) * 0.18;
+      cancelAnimationFrame(timer);
+      // rAF trickle: smooth exponential approach instead of interval steps.
+      const tick = () => {
+        value += (0.92 - value) * 0.04;
         render();
-      }, 140);
+        if (value < 0.919) timer = requestAnimationFrame(tick);
+      };
+      timer = requestAnimationFrame(tick);
     },
     done() {
-      clearInterval(timer);
+      cancelAnimationFrame(timer);
       if (!bar) return;
       // Keep the bar visible at least ~450ms so fast (cached) navigations
       // still read as a progress bar instead of an invisible flash.
@@ -225,6 +228,15 @@ export function mount(root, context) {
       const url = new URL(link.href);
       if (url.origin === location.origin && !sameDocument(url, new URL(location.href))) prefetch(url);
     });
+    // Also warm the first post cards on listing pages, staggered.
+    [...document.querySelectorAll('.post-list a[data-stellar-navigation][href]')]
+      .slice(0, 6)
+      .forEach((link, index) => {
+        const url = new URL(link.href);
+        if (url.origin === location.origin && !sameDocument(url, new URL(location.href))) {
+          setTimeout(() => prefetch(url), 400 + index * 250);
+        }
+      });
   });
   const prefetchFromEvent = event => {
     const link = event.target.closest?.('a[data-stellar-navigation][href]');
