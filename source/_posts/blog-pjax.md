@@ -20,6 +20,8 @@ banner_img: /img/banner.webp
 - 顶部进度条 + tab 滑动指示器
 - `prefers-reduced-motion` 时动画关闭——不能为了好看为难人
 
+### 预取
+
 预取也做了：空闲时把四个列表 tab 依次预取，站内链接 hover 或 touchstart 时也预取，HTML 存内存缓存。本地测的时候点下去基本是瞬时切换，我还挺得意。
 
 ## 然后上线就翻车了
@@ -29,6 +31,8 @@ banner_img: /img/banner.webp
 我第一反应是缓存，清了，没用。第二反应是自己代码写错了，回去翻，没错。
 
 > 本地好好的，线上不行，这种问题最磨人，因为你连复现都复现不了。
+
+### 元凶：注入的脚本
 
 查了好久才摸到原因：Stellar 的局部导航有个兼容性检查，抓回来的目标页里只要有它不认识的 script，就判定 incompatible，放弃局部切换。而 **Cloudflare 会往 HTML 响应里注入自己的脚本**——bot check，还有时有时无的 Web Analytics beacon。
 
@@ -54,6 +58,8 @@ PJAX 抓的是 HTML，缓存得配合。我写了个 Hexo generator 生成 Cloud
 | HTML | 短缓存 10 秒 + `stale-while-revalidate=3600` |
 | 带哈希的 CSS/JS | `immutable` 一年 |
 | 图片（没版本号） | 30 天 + SWR |
+
+### _headers 的叠加规则
 
 还有个小细节：`_headers` 的规则是**叠加**的，重复的 header 会被逗号拼接，所以资产规则里要先用 `! Cache-Control` 把通配规则摘掉再写自己的。规则按字典序求值，`/*` 排在 `/css/*` 前面，顺序倒不用我操心。
 
