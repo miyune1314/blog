@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "images": {
+    "https://miyune.zako.net.cn/img/avatar.webp": {
+      "updatedAt": "2026-12-26T13:49:14.752Z",
+      "dimensions": {
+        "status": "ready",
+        "width": 256,
+        "height": 256
+      },
+      "color": {
+        "status": "ready",
+        "algorithm": "hsla-mean-v1",
+        "size": 64,
+        "hsla": [
+          194.9908,
+          14.403,
+          74.1019,
+          1
+        ]
+      }
+    },
+    "https://miyune.zako.net.cn/img/banner-friends.webp": {
+      "updatedAt": "2026-12-26T13:49:14.763Z",
+      "dimensions": {
+        "status": "ready",
+        "width": 1400,
+        "height": 734
+      },
+      "color": {
+        "status": "ready",
+        "algorithm": "hsla-mean-v1",
+        "size": 64,
+        "hsla": [
+          222.4281,
+          37.6526,
+          28.9571,
+          1
+        ]
+      }
+    },
+    "https://miyune.zako.net.cn/img/banner-night.webp": {
+      "updatedAt": "2026-12-26T13:49:14.762Z",
+      "dimensions": {
+        "status": "ready",
+        "width": 1400,
+        "height": 909
+      },
+      "color": {
+        "status": "ready",
+        "algorithm": "hsla-mean-v1",
+        "size": 64,
+        "hsla": [
+          224.7781,
+          21.9221,
+          34.7913,
+          1
+        ]
+      }
+    }
+  }
+}
