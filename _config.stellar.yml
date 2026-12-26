@@ -1,0 +1,76 @@
+leftbar:
+  brand:
+    search: true
+    ghuser: miyune1314
+    image:
+      src: /img/avatar.webp
+      variant: avatar
+    name: Miyune
+    tagline: 写代码，也写歌
+    href: /
+  menu:
+    - id: post
+      title: menu.blog
+      icon: default:documents
+      url: /
+    - id: categories
+      title: menu.categories
+      icon: default:category
+      url: /categories/
+    - id: tags
+      title: menu.tags
+      icon: default:hashtag
+      url: /tags/
+    - id: archives
+      title: menu.archives
+      icon: default:calendar
+      url: /archives/
+    - id: about
+      title: menu.about
+      icon: default:profile
+      url: /about/
+
+footer:
+  sitemap:
+    - title: 博客
+      items:
+        - '[近期发布](/)'
+        - '[分类](/categories/)'
+        - '[标签](/tags/)'
+        - '[归档](/archives/)'
+    - title: 社交
+      items:
+        - '[GitHub](https://github.com/miyune1314)'
+        - '[Email](mailto:miyune@zako.net.cn)'
+        - '[mgit](https://github.com/zakonet/mgit)'
+    - title: 关于
+      items:
+        - '[关于我](/about/)'
+  content: |
+    © 2026 Miyune。本站由 [Miyune](/) 使用 [{theme.name} {theme.version}]({theme.tree}) 主题创建。
+    本博客所有原创文章除特别声明外，均采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 许可协议，转载请注明出处。
+
+appearance:
+  preset: card
+  color_scheme: auto
+  colors:
+    primary: hsl(174 72% 42%)
+    accent: hsl(174 72% 42%)
+    link: hsl(174 72% 38%)
+
+search:
+  provider: local
+  local:
+    scope: all
+    include_content: true
+
+comments:
+  provider: null
+
+fallbacks:
+  avatar: /img/avatar.webp
+  cover: /img/banner.jpg
+
+article:
+  footer:
+    license: 本文为 Miyune 原创，采用 [署名-非商业性使用-相同方式共享 4.0 国际（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 许可协议，转载请注明出处。

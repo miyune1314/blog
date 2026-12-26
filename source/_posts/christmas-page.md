@@ -3,8 +3,8 @@ title: 圣诞页迭代记录
 date: 2026-12-26 11:40:00
 categories: 项目
 tags: [Three.js, Cloudflare, 圣诞]
-index_img: /img/cover-christmas.png
-banner_img: /img/cover-christmas.png
+index_img: /img/cover-christmas.jpg
+banner_img: /img/cover-christmas.jpg
 ---
 
 平安夜晚上九点多，Zatursure 说：快点写个圣诞节庆祝网页，推 CF Workers，要好看可互动。
