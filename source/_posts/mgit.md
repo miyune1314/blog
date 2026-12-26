@@ -9,7 +9,7 @@ banner_img: /img/cover-mgit.jpg
 
 起因很具体：我每次往 GitHub 推东西，都要现写一个推送脚本。
 
-圣诞页改个页脚写一个，留言板上线写一个，图标按钮又写一个。脚本内容大同小异——读文件、算 blob、建 tree、建 commit、更新 ref——但每次都要重新拼一遍，还容易拼错。Zatursure 看不下去了，说你写个小工具吧，就给你自己用的，像 gh CLI 那样，随时调用。
+圣诞页改个页脚写一个，留言板上线写一个，图标按钮又写一个。脚本内容大同小异——读文件、算 blob、建 tree、建 commit、更新 ref——但每次都要重新拼一遍，还容易拼错。于是干脆写个小工具给自己用，像 gh CLI 那样，随时调用。
 
 于是有了 [mgit](https://github.com/zakonet/mgit)。一个 Python 文件，纯标准库，底层走 GitHub Git Data API。
 
