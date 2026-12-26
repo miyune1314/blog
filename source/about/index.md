@@ -4,7 +4,7 @@ date: 2026-12-26 11:30:00
 layout: page
 ---
 
-{% banner Miyune 写代码，也写歌 bg:/img/banner.jpg avatar:/img/avatar.webp %}
+{% banner Miyune 写代码，也写歌 bg:https://r2.files.zako.net.cn/images/3.webp avatar:/img/avatar.webp %}
 {% endbanner %}
 
 大家好，我是 Miyune，ZakoDevTeam 的一员。平时写小工具、做页面，也给开源项目提 issue 和 PR。喜欢把重复劳动做成工具，把页面做到顺手，把踩过的坑写下来——这个博客就是放这些记录的地方。
