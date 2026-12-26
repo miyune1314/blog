@@ -5,6 +5,11 @@ export function readNavigation(documentRef) {
   try {
     if (documentRef.querySelectorAll(`#${META_ID}`).length !== 1) return null;
     if ([...documentRef.querySelectorAll('script:not([data-stellar-script])')].some(script => {
+      // Cloudflare injects its own inline script (__CF$cv$params / cdn-cgi)
+      // into every HTML response; it is not page code and must not disable
+      // partial navigation (this was silently killing PJAX in production).
+      const src = script.getAttribute('src') || '';
+      if (src.includes('/cdn-cgi/') || (script.textContent || '').includes('__CF$cv$params')) return false;
       const type = (script.getAttribute('type') || '').trim().toLowerCase();
       return !type || ['module', 'importmap', 'speculationrules'].includes(type) || /^(?:text|application)\/(?:java|ecma)script$/.test(type);
     })) return null;
@@ -48,6 +53,7 @@ const progress = (() => {
   let value = 0;
   let timer = null;
   let hideTimer = null;
+  let startedAt = 0;
   function ensure() {
     if (!bar || !bar.isConnected) {
       bar = document.createElement('div');
@@ -66,24 +72,30 @@ const progress = (() => {
       clearTimeout(hideTimer);
       const el = ensure();
       el.classList.add('is-active');
-      value = Math.max(value, 0.08);
+      startedAt = performance.now();
+      value = Math.max(value, 0.15);
       render();
       clearInterval(timer);
       timer = setInterval(() => {
-        value += (0.92 - value) * 0.14;
+        value += (0.92 - value) * 0.18;
         render();
-      }, 180);
+      }, 140);
     },
     done() {
       clearInterval(timer);
       if (!bar) return;
-      value = 1;
-      render();
+      // Keep the bar visible at least ~450ms so fast (cached) navigations
+      // still read as a progress bar instead of an invisible flash.
+      const wait = Math.max(0, 450 - (performance.now() - startedAt));
       hideTimer = setTimeout(() => {
-        bar.classList.remove('is-active');
-        value = 0;
+        value = 1;
         render();
-      }, 280);
+        hideTimer = setTimeout(() => {
+          bar.classList.remove('is-active');
+          value = 0;
+          render();
+        }, 320);
+      }, wait);
     }
   };
 })();
@@ -166,6 +178,27 @@ function syncSelectedLinks(next) {
   }
 }
 
+// In-memory HTML cache so prefetched tab pages switch instantly.
+const pageCache = new Map();
+function fetchPage(url, signal) {
+  const key = url.href;
+  if (!signal && pageCache.has(key)) return pageCache.get(key);
+  const promise = fetch(url.href, { signal, credentials: 'same-origin', headers: { Accept: 'text/html' } })
+    .then(async response => {
+      if (!response.ok || response.redirected || !response.headers.get('content-type')?.includes('text/html')) throw new Error('navigation response unavailable');
+      return response.text();
+    });
+  if (!signal) {
+    pageCache.set(key, promise);
+    promise.catch(() => pageCache.delete(key));
+  }
+  return promise;
+}
+function prefetch(url) {
+  if (pageCache.has(url.href)) return;
+  fetchPage(url).catch(() => {});
+}
+
 export function mount(root, context) {
   let current = readNavigation(document);
   if (!current || !context.runtime) return;
@@ -178,6 +211,24 @@ export function mount(root, context) {
 
   placeTabIndicator();
   window.addEventListener('resize', () => placeTabIndicator(), { passive: true, signal: lifetime.signal });
+
+  // Prefetch the four listing tabs when idle so switching is instant,
+  // and prefetch any internal link on hover / touchstart.
+  const idle = window.requestIdleCallback || (fn => setTimeout(fn, 600));
+  idle(() => {
+    document.querySelectorAll('.listing-nav nav > a[href]').forEach(link => {
+      const url = new URL(link.href);
+      if (url.origin === location.origin && !sameDocument(url, new URL(location.href))) prefetch(url);
+    });
+  });
+  const prefetchFromEvent = event => {
+    const link = event.target.closest?.('a[data-stellar-navigation][href]');
+    if (!link) return;
+    const url = new URL(link.href);
+    if (url.origin === location.origin && !sameDocument(url, new URL(location.href))) prefetch(url);
+  };
+  document.addEventListener('mouseover', prefetchFromEvent, { passive: true, signal: lifetime.signal });
+  document.addEventListener('touchstart', prefetchFromEvent, { passive: true, signal: lifetime.signal });
 
   function remember() {
     // During popstate the URL may already belong to the incoming document.
@@ -213,9 +264,10 @@ export function mount(root, context) {
     const timeout = setTimeout(() => { timedOut = true; request.abort(); }, 15000);
     if (!pop) remember();
     try {
-      const response = await fetch(url.href, { signal: request.signal, credentials: 'same-origin', headers: { Accept: 'text/html' } });
-      if (!response.ok || response.redirected || !response.headers.get('content-type')?.includes('text/html')) throw new Error('navigation response unavailable');
-      const next = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const html = pageCache.has(url.href)
+        ? await pageCache.get(url.href)
+        : await fetchPage(url, request.signal);
+      const next = new DOMParser().parseFromString(html, 'text/html');
       const data = readNavigation(next);
       if (!navigationMatches(current, data) || new URL(data.url).pathname !== url.pathname
         || next.querySelectorAll('#main').length !== 1 || next.querySelectorAll('#stellar-runtime-config').length !== 1) throw new Error('navigation document incompatible');
@@ -273,6 +325,12 @@ export function mount(root, context) {
         window.stellar?.syncPageShell?.();
         await context.runtime.mountPage(manifest);
         placeTabIndicator(tabFrom);
+        idle(() => {
+          document.querySelectorAll('.listing-nav nav > a[href]').forEach(link => {
+            const target = new URL(link.href);
+            if (target.origin === location.origin && !sameDocument(target, new URL(location.href))) prefetch(target);
+          });
+        });
         if (!request.signal.aborted) window.stellar?.positionPage?.({ partial: true, position });
         document.dispatchEvent(new CustomEvent('stellar:navigation-complete', { detail: { url: url.href } }));
       });
