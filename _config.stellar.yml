@@ -42,6 +42,7 @@ footer:
         - '[分类](/categories/)'
         - '[标签](/tags/)'
         - '[归档](/archives/)'
+        - '[RSS 订阅](/atom.xml)'
     - title: 社交
       items:
         - '[GitHub](https://github.com/miyune1314)'

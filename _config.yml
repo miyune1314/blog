@@ -4,6 +4,7 @@ subtitle: '写代码，也写歌'
 description: 'Miyune 的个人博客，写代码，也写歌。记录小工具、页面和技术折腾。'
 keywords: Miyune, ZakoDevTeam, mgit, Hexo
 author: Miyune
+favicon: /img/avatar.webp
 language: zh-CN
 timezone: 'Asia/Shanghai'
 

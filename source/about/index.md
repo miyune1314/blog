@@ -22,7 +22,7 @@ layout: page
 <!-- cell -->
 **[mgit](https://github.com/zakonet/mgit)**
 
-一个 Python 文件的 GitHub 命令行工具，纯标准库，走 Git Data API。clone、status、push、pull、发 PR 都能干，专治每次现写推送脚本。
+Go 写的 GitHub 命令行工具，零第三方依赖，走 Git Data API，不需要本地 .git。clone、status、push、pull、PR、issue、release 都能干，还带 `--json` 输出和插件，专治每次现写推送脚本。
 
 <!-- cell -->
 **[圣诞页](https://christmas.zatursure.com)**

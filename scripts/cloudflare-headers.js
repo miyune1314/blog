@@ -33,6 +33,10 @@ hexo.extend.generator.register('cloudflare-headers', function () {
     '/atom.xml',
     '  ! Cache-Control',
     '  Cache-Control: public, max-age=3600, stale-while-revalidate=86400',
+    '',
+    '/sitemap.xml',
+    '  ! Cache-Control',
+    '  Cache-Control: public, max-age=3600, stale-while-revalidate=86400',
     ''
   ];
   return { path: '_headers', data: lines.join('\n') };
