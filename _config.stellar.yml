@@ -87,3 +87,6 @@ preconnect:
   - https://r2.files.zako.net.cn
   - https://gcore.jsdelivr.net
   - https://twikoo.zako.net.cn
+
+canonical:
+  host: miyune.zako.net.cn

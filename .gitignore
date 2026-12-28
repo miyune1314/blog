@@ -3,3 +3,5 @@ public/
 .mgit.json
 db.json
 .deploy*/
+source/_data/caches/
+themes/stellar/scripts/.cache/

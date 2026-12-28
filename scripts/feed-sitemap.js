@@ -114,18 +114,35 @@ hexo.extend.generator.register('sitemap', function (locals) {
   return { path: 'sitemap.xml', data: xml };
 });
 
-// Feed autodiscovery for readers/browsers, and an og:image fallback
-// (homepage and index pages ship without one, so shared links render
-// as bare text). Per-post covers already set og:image; only fill gaps.
-hexo.extend.filter.register('after_render:html', (html) => {
+// Feed autodiscovery for readers/browsers, plus og:image / twitter:card
+// fixes. The theme only emits og:image when a page sets `cover` (or has a
+// content image); posts here carry banner_img/index_img instead, so
+// without this every shared link fell back to the same generic banner.
+// Injected tags carry data-stellar-page-meta so PJAX swaps them on
+// partial navigation like the theme's own meta. The theme always emits
+// twitter:card=summary, so upgrade that tag in place instead of
+// appending a second, conflicting one.
+hexo.extend.filter.register('after_render:html', (html, data) => {
   if (!html.includes('</head>')) return html;
   let inject = '';
   if (!html.includes('rel="alternate"')) {
     inject += `<link rel="alternate" type="application/atom+xml" title="${xmlEscape(hexo.config.title)}" href="${base()}/atom.xml">`;
   }
   if (!html.includes('property="og:image"')) {
-    inject += `<meta property="og:image" content="${base()}/img/banner.webp">`;
-    inject += '<meta name="twitter:card" content="summary_large_image">';
+    const page = (data && data.page) || {};
+    const img = page.banner_img || page.index_img || page.cover || '/img/banner.webp';
+    const url = /^https?:\/\//.test(img)
+      ? img
+      : base() + (img.startsWith('/') ? img : '/' + img);
+    inject += `<meta property="og:image" content="${xmlEscape(url)}" data-stellar-page-meta="">`;
+  }
+  if (html.includes('name="twitter:card"')) {
+    html = html.replace(
+      /(<meta name="twitter:card" content=")[^"]*(")/,
+      '$1summary_large_image$2'
+    );
+  } else {
+    inject += '<meta name="twitter:card" content="summary_large_image" data-stellar-page-meta="">';
   }
   if (!inject) return html;
   return html.replace('</head>', inject + '</head>');
