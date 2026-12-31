@@ -1,5 +1,6 @@
 ---
 title: 给博客加全站 PJAX，卡在 Cloudflare 注入的脚本上
+description: '静态站点链接整页闪一下，我把 Stellar 主题的 partial navigation 改成了全站 PJAX，外壳常驻只换内容区，顺带踩了 Cloudflare 注入脚本的坑。'
 date: 2026-12-26 12:40:00
 categories: 技术
 tags: [Hexo, Stellar, PJAX, Cloudflare]

@@ -1,5 +1,6 @@
 ---
 title: mgit 两天发了七个版本：给 agent 用的 CLI 长什么样
+description: 'mgit 两天从 v0.5.0 发到 v0.11.0。发现它的主要用户是编码 agent 而不是人之后，我把输出改成了确定、可解析、报错能定位的样子。'
 date: 2026-12-27 21:30:00
 categories: 工具
 tags: [mgit, CLI, JSON, 插件]

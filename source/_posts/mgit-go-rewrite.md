@@ -1,5 +1,6 @@
 ---
 title: mgit 用 Go 重写
+description: 'mgit 第一版是 Python，clone 要 30 秒、push 要 46 秒。用 Go 重写之后快了多少，以及为什么一个到处要跑的 CLI 不该依赖解释器。'
 date: 2026-12-26 13:57:00
 categories: 工具
 tags: [mgit, Go, GitHub, CLI]

@@ -1,5 +1,6 @@
 ---
 title: 圣诞页迭代记录
+description: '做一个圣诞网页的迭代记录：三版圣诞树从玻璃拟态推翻到 Three.js 真 3D，冬夜房间、飘雪、壁炉和留言板是怎么一步步留下来的。'
 date: 2026-12-26 11:40:00
 categories: 项目
 tags: [Three.js, Cloudflare, 圣诞]

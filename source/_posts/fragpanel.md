@@ -1,5 +1,6 @@
 ---
 title: 'FragPanel：一个二进制文件管一台 CS2 服务器'
+description: 'FragPanel：一个 Go 二进制文件管一台 CS2 服务器。网页面板里启停实例、装 SteamCMD、发 RCON 命令、看实时日志，一行命令部署。'
 date: 2027-01-01 01:50:00
 updated: 2027-01-01 04:00:00
 categories: 项目

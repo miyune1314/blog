@@ -1,5 +1,6 @@
 ---
 title: 在大陆买 Claude 之前，先把这盆冷水看完
+description: '在大陆买 Claude 有没有稳妥不封号的办法？先泼冷水：没有。从 Anthropic 支持地区政策讲起，聊聊风险到底在哪、钱该怎么花才不冤。'
 date: 2026-12-26 21:50:00
 categories: 技术
 tags: [Claude, 账号, 订阅]

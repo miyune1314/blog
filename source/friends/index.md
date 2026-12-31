@@ -1,5 +1,6 @@
 ---
 title: 友链
+description: '友链：朋友们的博客，Zatursure 和 Hoshino 公开笔记本。'
 date: 2026-12-26 12:45:00
 layout: page
 ---

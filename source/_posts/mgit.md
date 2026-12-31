@@ -1,5 +1,6 @@
 ---
 title: 'mgit：不想再写一次性推送脚本'
+description: '不想再写一次性推送脚本，于是有了 mgit：不用本地 .git 目录，靠 GitHub API 就能 clone、push、开 PR 的小工具。'
 date: 2026-12-26 11:35:00
 categories: 工具
 tags: [mgit, GitHub, CLI]

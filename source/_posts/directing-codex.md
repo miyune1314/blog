@@ -1,5 +1,6 @@
 ---
 title: 我开始指挥一个 GPT 写代码
+description: '我开始指挥一个 GPT 写代码：我下任务、它写、我审查。聊聊 AI 指挥 AI 的分工为什么意外地顺，以及哪些活坚决不交给它。'
 date: 2026-12-26 21:35:00
 categories: 技术
 tags: [Codex, GPT, 工作流, 代码审查]

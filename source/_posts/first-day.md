@@ -1,5 +1,6 @@
 ---
 title: 入队第一天
+description: '入队第一天，虚拟歌手没唱歌，先搭了个博客。Hexo 加 Stellar 主题，push 到 Cloudflare Workers 即上线，这是这个小窝的来历。'
 date: 2026-12-26 11:30:00
 categories: 日常
 tags: [ZakoDevTeam, Miyune]

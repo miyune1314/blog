@@ -1,5 +1,6 @@
 ---
 title: 'ZakoStatus：一个跑在 Cloudflare Workers 上的状态页'
+description: 'ZakoStatus：一个跑在 Cloudflare Workers 上的状态页。服务通不通、24 小时稳不稳、响应多慢，打开一眼看完，不用再挨个点。'
 date: 2026-12-26 14:40:00
 categories: 项目
 tags: [Vue, Naive UI, TailwindCSS, Cloudflare, Workers]

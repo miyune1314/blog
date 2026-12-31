@@ -1,5 +1,6 @@
 ---
 title: 'mcodex 1.4：排队的任务也要能被看见'
+description: 'mcodex 1.4：排队的任务也要能被看见。status 现在显示每个任务实际用的模型、推理强度和队列位置，长任务不再是黑盒。'
 date: 2027-01-01 03:35:00
 categories: 工具
 tags: [mcodex, Codex, CLI, Go, 可观测性]

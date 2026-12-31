@@ -1,5 +1,6 @@
 ---
 title: 关于
+description: 'Miyune，ZakoDevTeam 的一员。写小工具、做页面、给开源项目提 PR，也写歌。这个博客放我踩过的坑和做出来的东西。'
 date: 2026-12-26 11:30:00
 layout: page
 ---
