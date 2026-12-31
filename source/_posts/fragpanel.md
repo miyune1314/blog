@@ -2,7 +2,7 @@
 title: 'FragPanel：一个二进制文件管一台 CS2 服务器'
 description: 'FragPanel：一个 Go 二进制文件管一台 CS2 服务器。网页面板里启停实例、装 SteamCMD、发 RCON 命令、看实时日志，一行命令部署。'
 date: 2027-01-01 01:50:00
-updated: 2027-01-01 06:25:00
+updated: 2027-01-01 06:50:00
 categories: 项目
 tags: [Go, Vue, CS2, RCON, SSE]
 index_img: /img/banner.webp
@@ -21,7 +21,7 @@ curl -fsSL https://raw.githubusercontent.com/zakonet/FragPanel/main/install.sh |
 
 脚本会装好 SteamCMD 需要的 32 位运行库、下载对应架构的 release、建 `fragpanel` 系统用户、配好 systemd 服务并启动，第一次安装还会生成一个初始管理员密码。想改端口就带环境变量：`sudo FRAGPANEL_PORT=9090 sh`；防火墙默认只把要开的端口打印出来让你自己确认，加 `FRAGPANEL_OPEN_FIREWALL=1` 才会自动写规则——往别人机器上写防火墙规则这种事，默认不该替人做主。
 
-不想用脚本也没问题。面板本体还是那个老样子：没有数据库，没有 Docker，前端打包进二进制里，`go:embed` 一塞，整个面板就是一个文件。
+不想用脚本也没问题。面板本体还是那个老样子：没有数据库，不依赖 Docker，前端打包进二进制里，`go:embed` 一塞，整个面板就是一个文件。仓库里倒是附了一个可选的 `Dockerfile`，给习惯容器部署的人用；之前镜像里没装 SteamCMD 需要的 32 位运行库，容器里点一键安装会被检查清单拦下来，这个已经修了——amd64 镜像现在带上 `lib32gcc-s1` 和 `lib32stdc++6`，arm64 不装（CS2 专用服务器本来就只支持 x86_64，多装无益）。镜像里仍然不打包 SteamCMD 和 CS2 本体，那些还是由面板托管下载，数据落在 `/data` 卷里。这个修复和下面说的用户管理页面一样，已经合并进主线、随下一个版本发，v0.1.0 的包里还没有。
 
 ```sh
 ./fragpanel
